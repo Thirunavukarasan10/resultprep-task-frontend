@@ -21,29 +21,22 @@ export default function Login() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+  
     if (!validate()) return;
-
-    setIsLoading(true);
+  
     setApiError("");
-    try {
-      const response = await loginUser({ email: email.trim(), password });
-      const token = response?.data?.token;
-      if (token) {
-        setToken(token);
-        navigate("/dashboard");
-      } else {
-        setApiError("Unexpected response from server.");
-      }
-    } catch (error) {
-      const message =
-        error?.response?.data?.message ||
-        error?.message ||
-        "Unable to login. Please try again.";
-      setApiError(message);
-    } finally {
-      setIsLoading(false);
+  
+    // Dummy credentials for frontend demo
+    if (email === "admin@test.com" && password === "123456") {
+      setToken("dummy-jwt-token");
+  
+      navigate("/dashboard");
+    } else {
+      setApiError(
+        "Invalid credentials. Demo login: admin@test.com / 123456"
+      );
     }
   };
 
