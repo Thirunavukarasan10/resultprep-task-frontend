@@ -8,7 +8,7 @@ export default function Landing() {
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-4 py-10 sm:px-6 lg:px-8">
         {/* Hero */}
-        <section className="grid gap-10 md:grid-cols-[ minmax(0,1.2fr)_minmax(0,1fr) ] md:items-center">
+        <section className="grid gap-10 md:grid-cols-[ minmax(0,1.1fr)_minmax(0,1fr) ] md:items-center">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
               Task Manager SaaS
@@ -46,37 +46,43 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Dashboard mock */}
+          {/* Hero illustration / dashboard preview */}
           <div className="relative">
             <div className="pointer-events-none absolute -inset-6 rounded-[2rem] border border-dashed border-neutral-200" />
-            <div className="relative rounded-[1.75rem] border border-neutral-200 bg-white p-4 shadow-[0_18px_60px_rgba(0,0,0,0.08)]">
-              <div className="mb-3 flex items-center justify-between">
+            <div className="relative space-y-3 rounded-[1.75rem] border border-neutral-200 bg-white p-4 shadow-[0_18px_60px_rgba(0,0,0,0.08)]">
+              <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-neutral-900" />
-                  <span className="h-2 w-2 rounded-full bg-neutral-400" />
-                  <span className="h-2 w-2 rounded-full bg-neutral-200" />
+                  <span className="h-2 w-2 rounded-full bg-neutral-500" />
+                  <span className="h-2 w-2 rounded-full bg-neutral-300" />
                 </div>
                 <span className="rounded-full border border-neutral-200 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-neutral-500">
-                  Preview
+                  Task board
                 </span>
               </div>
+
               <div className="grid gap-3 md:grid-cols-3">
                 <div className="col-span-2 space-y-3">
                   <div className="rounded-2xl border border-neutral-200 bg-neutral-50 px-3 py-3">
                     <p className="text-xs font-medium text-neutral-500">
-                      Today
+                      Inbox
                     </p>
-                    <p className="mt-1 text-sm font-semibold">
-                      Ship marketing website
-                    </p>
-                    <p className="mt-1 text-[11px] text-neutral-500">
-                      Design hero, connect tasks, review copy, and deploy.
-                    </p>
+                    <div className="mt-2 space-y-2">
+                      <div className="flex items-center justify-between rounded-xl border border-neutral-200 bg-white px-2 py-1.5 text-[11px]">
+                        <span>Outline launch checklist</span>
+                        <span className="h-1.5 w-8 rounded-full bg-neutral-900" />
+                      </div>
+                      <div className="flex items-center justify-between rounded-xl border border-neutral-200 bg-white px-2 py-1.5 text-[11px]">
+                        <span>Review design system</span>
+                        <span className="h-1.5 w-5 rounded-full bg-neutral-400" />
+                      </div>
+                    </div>
                   </div>
+
                   <div className="flex gap-3">
                     <div className="flex-1 rounded-2xl border border-neutral-200 px-3 py-3">
                       <p className="text-[11px] font-medium uppercase tracking-wide text-neutral-500">
-                        Tasks Pending
+                        Pending
                       </p>
                       <p className="mt-1 text-xl font-semibold tracking-tight">
                         7
@@ -92,18 +98,23 @@ export default function Landing() {
                     </div>
                   </div>
                 </div>
-                <div className="flex flex-col gap-2 rounded-2xl border border-neutral-200 bg-neutral-50 p-3">
-                  {["Review wireframes", "Sync with product", "Update roadmap"].map(
-                    (item, index) => (
-                      <div
-                        key={item}
-                        className="flex items-center justify-between rounded-xl border border-neutral-200 bg-white px-2 py-1.5 text-[11px]"
-                      >
-                        <span>{item}</span>
-                        <span className="h-1.5 w-10 rounded-full bg-neutral-900/80" />
-                      </div>
-                    )
-                  )}
+
+                <div className="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50 p-3">
+                  <div className="space-y-2">
+                    <div className="h-2 w-16 rounded-full bg-neutral-300" />
+                    <div className="h-2 w-12 rounded-full bg-neutral-200" />
+                  </div>
+                  <div className="space-y-1">
+                    <div className="h-1.5 rounded-full bg-neutral-900" />
+                    <div className="h-1 rounded-full bg-neutral-400" />
+                    <div className="h-1 rounded-full bg-neutral-300" />
+                  </div>
+                  <div className="mt-3 rounded-2xl border border-neutral-200 bg-white px-2 py-2 text-[11px]">
+                    <p className="font-medium">Focus session</p>
+                    <p className="mt-1 text-neutral-500">
+                      3 tasks scheduled today.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

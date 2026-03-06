@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Sidebar from "../components/Sidebar.jsx";
 import Navbar from "../components/Navbar.jsx";
 import StatsCard from "../components/StatsCard.jsx";
@@ -21,6 +21,8 @@ export default function Dashboard() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [error, setError] = useState("");
+  const [activeView, setActiveView] = useState("dashboard");
+  const tasksSectionRef = useRef(null);
 
   const loadTasks = async () => {
     setIsLoading(true);
@@ -52,6 +54,12 @@ export default function Dashboard() {
   useEffect(() => {
     loadTasks();
   }, []);
+
+  useEffect(() => {
+    if (activeView === "tasks" && tasksSectionRef.current) {
+      tasksSectionRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [activeView]);
 
   const stats = useMemo(() => {
     const safeTasks = Array.isArray(tasks) ? tasks : [];
@@ -112,13 +120,13 @@ export default function Dashboard() {
     <div className="flex min-h-screen flex-col bg-white text-black">
       <Navbar />
       <div className="flex flex-1">
-        <Sidebar />
+        <Sidebar activeView={activeView} onSelect={setActiveView} />
         <main className="flex-1 bg-neutral-50">
           <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
             <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-500">
-                  Dashboard
+                  {activeView === "tasks" ? "Tasks" : "Dashboard"}
                 </p>
                 <h1 className="mt-2 text-2xl font-semibold tracking-tight">
                   Good to see you here.
@@ -147,7 +155,10 @@ export default function Dashboard() {
               </div>
             )}
 
-            <section className="mt-4 rounded-3xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
+            <section
+              ref={tasksSectionRef}
+              className="mt-4 rounded-3xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5"
+            >
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-sm font-semibold tracking-tight">Tasks</h2>
                 <button
@@ -161,9 +172,9 @@ export default function Dashboard() {
 
               {isLoading ? (
                 <LoadingSpinner />
-              ) : tasks.length === 0 ? (
+              ) : !Array.isArray(tasks) || tasks.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-10 text-center text-sm text-neutral-500">
-                  <p>No tasks yet.</p>
+                  <p>No tasks yet. Create your first task.</p>
                   <button
                     type="button"
                     onClick={handleCreateClick}

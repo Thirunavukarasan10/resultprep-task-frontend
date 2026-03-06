@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { clearToken } from "../utils/auth.js";
 
-export default function Sidebar() {
+export default function Sidebar({ activeView = "dashboard", onSelect }) {
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -25,9 +25,12 @@ export default function Sidebar() {
         <nav className="space-y-2 text-xs uppercase tracking-wide">
           <NavLink
             to="/dashboard"
+            onClick={() => onSelect && onSelect("dashboard")}
             className={({ isActive }) =>
               `${linkBase} ${
-                isActive ? "bg-white text-black" : "text-neutral-300"
+                isActive || activeView === "dashboard"
+                  ? "bg-white text-black"
+                  : "text-neutral-300"
               }`
             }
           >
@@ -35,7 +38,12 @@ export default function Sidebar() {
           </NavLink>
           <button
             type="button"
-            className={`${linkBase} w-full text-left text-neutral-300 hover:text-white`}
+            onClick={() => onSelect && onSelect("tasks")}
+            className={`${linkBase} w-full text-left ${
+              activeView === "tasks"
+                ? "bg-white text-black"
+                : "text-neutral-300 hover:text-white"
+            }`}
           >
             <span>Tasks</span>
           </button>
