@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar.jsx";
+import illustration from "../assets/task-illustration.jpg";
 
 export default function Landing() {
   return (
@@ -10,9 +11,7 @@ export default function Landing() {
         {/* Hero */}
         <section className="grid gap-10 md:grid-cols-[ minmax(0,1.1fr)_minmax(0,1fr) ] md:items-center">
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
-              Task Manager SaaS
-            </p>
+            
             <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
               Manage Your Tasks
               <span className="block">Smarter.</span>
@@ -37,13 +36,7 @@ export default function Landing() {
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4 text-[11px] text-neutral-500">
-              <span>Fast onboarding</span>
-              <span className="h-3 w-px bg-neutral-300" />
-              <span>No design clutter</span>
-              <span className="h-3 w-px bg-neutral-300" />
-              <span>Built for focus</span>
-            </div>
+        
           </div>
 
           {/* Hero illustration / dashboard preview */}

@@ -6,21 +6,18 @@ export default function Navbar() {
 
   return (
     <header className="border-b border-neutral-200 bg-white/80 backdrop-blur-sm sticky top-0 z-30">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-10">
+
+        {/* LOGO / TITLE */}
         <Link
           to="/"
-          className="flex items-center gap-2 text-lg font-semibold tracking-tight"
+          className="text-lg font-semibold tracking-tight"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-black text-xs font-bold">
-            TF
-          </span>
-          <span className="flex items-center gap-1">
-            <span aria-hidden="true">🗂️</span>
-            <span>TaskFlow</span>
-          </span>
+          Task Manager
         </Link>
 
-        <div className="flex items-center gap-3 pr-2 sm:gap-4 sm:pr-4">
+        {/* RIGHT BUTTONS */}
+        <div className="flex items-center gap-4 pr-6">
           <NavLink
             to="/login"
             className={({ isActive }) =>
@@ -31,8 +28,9 @@ export default function Navbar() {
           >
             Login
           </NavLink>
+
           <NavLink
-            to={onLanding ? "/register" : "/register"}
+            to="/register"
             className={({ isActive }) =>
               `inline-flex rounded-full border border-black bg-black px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-white hover:text-black ${
                 isActive ? "bg-white text-black" : ""
@@ -42,8 +40,8 @@ export default function Navbar() {
             Sign Up
           </NavLink>
         </div>
+
       </div>
     </header>
   );
 }
-
