@@ -7,14 +7,6 @@ import TaskForm from "../components/TaskForm.jsx";
 import LoadingSpinner from "../components/LoadingSpinner.jsx";
 import { createTask, deleteTask, getTasks, updateTask } from "../services/api.js";
 
-const DUMMY_TASKS = [
-  { id: '1', title: 'Design landing page', description: 'Create hero section and layout', status: 'completed' },
-  { id: '2', title: 'Setup database', description: 'Configure PostgreSQL tables', status: 'pending' },
-  { id: '3', title: 'Write API docs', description: 'Document all endpoints', status: 'pending' },
-  { id: '4', title: 'Build auth system', description: 'JWT login and register', status: 'completed' },
-  { id: '5', title: 'Deploy to production', description: 'Setup CI/CD pipeline', status: 'pending' },
-];
-
 export default function Dashboard() {
   const [tasks, setTasks] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -36,16 +28,12 @@ export default function Dashboard() {
         ? data.tasks
         : Array.isArray(data?.data)
         ? data.data
-        : null;
+        : [];
 
-      if (taskArray) {
-        setTasks(taskArray);
-      } else {
-        setTasks(DUMMY_TASKS);
-      }
+      setTasks(taskArray);
     } catch (err) {
-      setTasks(DUMMY_TASKS);
-      setError("Backend unavailable — showing demo tasks.");
+      setError("Failed to fetch tasks from backend. Please try again.");
+      setTasks([]);
     } finally {
       setIsLoading(false);
     }

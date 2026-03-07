@@ -27,16 +27,16 @@ export default function Login() {
     if (!validate()) return;
   
     setApiError("");
+    setIsLoading(true);
   
-    // Dummy credentials for frontend demo
-    if (email === "admin@test.com" && password === "123456") {
-      setToken("dummy-jwt-token");
-  
+    try {
+      const response = await loginUser({ email, password });
+      setToken(response.data.token);
       navigate("/dashboard");
-    } else {
-      setApiError(
-        "Invalid credentials. Demo login: admin@test.com / 123456"
-      );
+    } catch (error) {
+      setApiError(error.response?.data?.message || "Login failed");
+    } finally {
+      setIsLoading(false);
     }
   };
 
