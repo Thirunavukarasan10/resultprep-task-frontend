@@ -17,8 +17,14 @@ function App() {
     <div className="min-h-screen bg-white text-black">
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route
+          path="/login"
+          element={isAuthenticated() ? <Navigate to="/dashboard" replace /> : <Login />}
+        />
+        <Route
+          path="/register"
+          element={isAuthenticated() ? <Navigate to="/dashboard" replace /> : <Register />}
+        />
         <Route
           path="/dashboard"
           element={
