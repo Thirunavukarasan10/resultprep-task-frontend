@@ -12,6 +12,20 @@ TaskFlow is a modern, monochrome SaaS-style task manager dashboard built with **
 - **Axios**
 - **Jest + React Testing Library**
 
+## Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Register Page
+![Register Page](screenshots/register.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Task Management
+![Tasks](screenshots/tasks.png)
+
 ## Features
 
 - Landing page with hero, features, and CTA
