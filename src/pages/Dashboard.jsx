@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Sidebar from "../components/Sidebar.jsx";
-import Navbar from "../components/Navbar.jsx";
 import StatsCard from "../components/StatsCard.jsx";
 import TaskCard from "../components/TaskCard.jsx";
 import TaskForm from "../components/TaskForm.jsx";
@@ -106,7 +105,6 @@ export default function Dashboard() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-black">
-      <Navbar />
       <div className="flex flex-1">
         <Sidebar activeView={activeView} onSelect={setActiveView} />
         <main className="flex-1 bg-neutral-50">

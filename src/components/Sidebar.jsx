@@ -17,9 +17,9 @@ export default function Sidebar({ activeView = "dashboard", onSelect }) {
       <div className="px-4 py-5">
         <div className="mb-8 flex items-center gap-2">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white text-xs font-bold">
-            TF
+            TM
           </span>
-          <span className="text-sm font-semibold tracking-tight">TaskFlow</span>
+          <span className="text-sm font-semibold tracking-tight">TaskManager</span>
         </div>
 
         <nav className="space-y-2 text-xs uppercase tracking-wide">
